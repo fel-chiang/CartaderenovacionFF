@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Fel ❤️ Floppy - 愛情續約契約</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Microsoft JhengHei",sans-serif;
+}
+
+body{
+background:#ffd6e7;
+overflow:hidden;
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100vh;
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+text-align:center;
+background:linear-gradient(#ffd6e7,#ffc1d9);
+}
+
+.active{
+display:flex;
+}
+
+h1{
+color:#ff3f87;
+margin-bottom:10px;
+}
+
+h2{
+color:#ff5f9f;
+margin-bottom:15px;
+}
+
+p{
+color:#7b4b61;
+line-height:1.8;
+max-width:800px;
+}
+
+.scene{
+width:85%;
+max-width:420px;
+border-radius:20px;
+box-shadow:0 6px 20px rgba(0,0,0,.15);
+margin:15px 0;
+}
+
+.btn{
+padding:14px 28px;
+margin:10px;
+border:none;
+border-radius:999px;
+font-size:18px;
+font-weight:bold;
+background:white;
+color:#ff3f87;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+#reject1{
+position:absolute;
+}
+
+.contract{
+background:white;
+padding:20px;
+border-radius:20px;
+width:90%;
+max-width:800px;
+max-height:70vh;
+overflow:auto;
+box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+
+.contract ul{
+text-align:left;
+line-height:2;
+margin-left:25px;
+}
+
+.heart{
+position:absolute;
+pointer-events:none;
+animation:float 10s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+opacity:0;
+}
+to{
+transform:translateY(-120px);
+opacity:1;
+}
+}
+
+canvas{
+background:white;
+border:3px dashed #ff8fbf;
+border-radius:15px;
+}
+
+#approved{
+font-size:60px;
+color:red;
+transform:scale(0);
+}
+
+.showStamp{
+animation:stamp .7s forwards;
+}
+
+@keyframes stamp{
+to{
+transform:scale(1) rotate(-15deg);
+}
+}
+
+.big{
+font-size:110px;
+}
+
+.infinity{
+font-size:130px;
+color:#ff3f87;
+display:none;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.15);
+}
+}
+
+.mergeArea{
+height:180px;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:180px;
+font-size:70px;
+}
+
+.leftHeart{
+animation:leftMove 3s forwards;
+}
+
+.rightHeart{
+animation:rightMove 3s forwards;
+}
+
+@keyframes leftMove{
+to{
+transform:translateX(90px);
+}
+}
+
+@keyframes rightMove{
+to{
+transform:translateX(-90px);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGINA 1 -->
+
+<div class="screen active" id="p1">
+
+<h1>💖 愛情續約契約書 💖</h1>
+
+<h2>Fel ❤️ Floppy</h2>
+
+<img src="hoja1.png" class="scene">
+
+<p>
+慶祝我們在一起一週年
+<br>
+2026年6月16日
+</p>
+
+<br>
+
+<button class="btn" onclick="startContract()">
+💕 開啟契約
+</button>
+
+<button class="btn" id="reject1">
+🙈 拒絕契約
+</button>
+
+</div>
+
+<!-- PAGINA 2 -->
+
+<div class="screen" id="p2">
+
+<h1>致 Floppy</h1>
+
+<img src="hoja2.png" class="scene">
+
+<p>
+
+親愛的 Floppy：
+
+<br><br>
+
+不知不覺，
+我們已經一起走過了一整年。
+
+<br><br>
+
+有歡笑、有擁抱、
+有思念、有開心。
+
+<br><br>
+
+今天，
+
+Fel 正式提出：
+
+<br><br>
+
+❤️ 愛情續約申請 ❤️
+
+</p>
+
+<br>
+
+<button class="btn" onclick="showPage(3)">
+🌸 繼續
+</button>
+
+</div>
+
+<!-- PAGINA 3 -->
+
+<div class="screen" id="p3">
+
+<img src="hoja3.png" class="scene">
+
+<div class="contract">
+
+<h1>愛情續約契約</h1>
+
+<p>
+甲方：Fel
+<br>
+乙方：Floppy
+</p>
+
+<br>
+
+<h3>第一條 愛的義務</h3>
+
+<ul>
+<li>每天想念 Floppy</li>
+<li>保護 Floppy</li>
+<li>擁抱 Floppy</li>
+<li>陪伴 Floppy</li>
+</ul>
+
+<h3>第二條 幸福條款</h3>
+
+<ul>
+<li>一起吃好吃的</li>
+<li>一起好好努力</li>
+<li>一起創造回憶</li>
+</ul>
+
+<h3>第三條 布布與一二條款</h3>
+
+<ul>
+<li>像布布與一二一樣互相陪伴</li>
+<li>互相照顧</li>
+<li>互相珍惜</li>
+<li>直到永遠</li>
+</ul>
+
+</div>
+
+<br>
+
+<button class="btn" onclick="showPage(4)">
+❤️ 同意條款
+</button>
+
+</div>
+
+<!-- PAGINA 4 -->
+
+<div class="screen" id="p4">
+
+<h1>回憶</h1>
+
+<img src="hoja4.png" class="scene">
+
+<p>
+
+這一年裡，
+
+<br><br>
+
+我們一起喝茶、
+一起聊天、
+
+一起分享生活中的點點滴滴。
+
+<br><br>
+
+平凡的時光，
+
+因為有妳而變得特別。
+
+</p>
+
+<br>
+
+<button class="btn" onclick="showPage(5)">
+💕 下一頁
+</button>
+
+</div>
+
+<!-- PAGINA 5 -->
+
+<div class="screen" id="p5">
+
+<h1>正式簽署</h1>
+
+<img src="hoja5.png" class="scene">
+
+<p>
+
+希望未來無論遇到什麼，
+
+我們都能像布布與一二一樣，
+
+肩並肩，
+
+一起努力，
+
+一起成長。
+
+</p>
+
+<br>
+
+<canvas id="signature" width="320" height="180"></canvas>
+
+<br>
+
+<button class="btn" onclick="approveContract()">
+❤️ 正式續約
+</button>
+
+<button class="btn" onclick="angryBubu()">
+😤 拒絕續約
+</button>
+
+</div>
+
+<!-- BUBU -->
+
+<div class="screen" id="angry">
+
+<div class="big">🐻</div>
+
+<h1>布布生氣了！</h1>
+
+<img src="PUPUENOJADO.webp" class="scene">
+
+<br>
+
+<p>
+
+你怎麼可以拒絕布布這麼可愛的契約！
+
+🥺🥺🥺
+
+</p>
+
+<br>
+
+<button class="btn" onclick="showPage(5)">
+👉 回去續約
+</button>
+
+</div>
+
+<!-- FINAL -->
+
+<div class="screen" id="final">
+
+<div id="approved">
+已批准
+</div>
+
+<h1>續約成功！</h1>
+
+<h2>Fel ❤️ Floppy</h2>
+
+<br>
+
+<div id="heartAnimation" class="mergeArea">
+<span id="h1">❤️</span>
+<span id="h2">❤️</span>
+</div>
+<div class="infinity" id="infinity">
+♾️
+</div>
+<img src="hoja6.png" class="scene">
+<br>
+
+<p>
+
+第一年：✓ 已完成
+
+<br>
+
+第二年：準備開始
+
+<br><br>
+
+永遠：進行中 ♾️
+
+</p>
+
+<br>
+
+<p>
+
+願未來的每一天，
+
+都有布布與一二的陪伴，
+
+也都有 Fel 與 Floppy。
+
+<br><br>
+
+❤️ Floppy ❤️
+
+</p>
+
+</div>
+
+<script>
+
+function showPage(n){
+
+document.querySelectorAll('.screen')
+.forEach(x=>x.classList.remove('active'));
+
+document.getElementById('p'+n)
+.classList.add('active');
+
+}
+
+function startContract(){
+
+const music=document.getElementById('bgm');
+
+music.play().catch(()=>{});
+
+showPage(2);
+
+}
+
+const reject=document.getElementById("reject1");
+
+function moveButton(){
+
+const maxX=window.innerWidth-150;
+const maxY=window.innerHeight-100;
+
+reject.style.left=Math.random()*maxX+"px";
+reject.style.top=Math.random()*maxY+"px";
+
+}
+
+reject.addEventListener("mouseover",moveButton);
+reject.addEventListener("touchstart",moveButton);
+
+function angryBubu(){
+
+document.querySelectorAll('.screen')
+.forEach(x=>x.classList.remove('active'));
+
+document.getElementById('angry')
+.classList.add('active');
+
+}
+
+function approveContract(){
+
+document.querySelectorAll('.screen')
+.forEach(x=>x.classList.remove('active'));
+
+document.getElementById('final')
+.classList.add('active');
+
+document.getElementById('approved')
+.classList.add('showStamp');
+
+setTimeout(()=>{
+
+document.getElementById('h1')
+.classList.add('leftHeart');
+
+document.getElementById('h2')
+.classList.add('rightHeart');
+
+},500);
+
+setTimeout(()=>{
+
+document.getElementById('heartAnimation')
+.style.display='none';
+
+document.getElementById('infinity')
+.style.display='block';
+
+},3500);
+
+}
+
+/* Corazones */
+
+function createHeart(){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML=Math.random()>0.5?"❤️":"🌸";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),10000);
+
+}
+
+setInterval(createHeart,500);
+
+/* FIRMA */
+
+const canvas=document.getElementById("signature");
+const ctx=canvas.getContext("2d");
+
+let drawing=false;
+
+canvas.addEventListener("touchstart",e=>{
+
+drawing=true;
+
+const rect=canvas.getBoundingClientRect();
+
+const x=e.touches[0].clientX-rect.left;
+const y=e.touches[0].clientY-rect.top;
+
+ctx.beginPath();
+ctx.moveTo(x,y);
+
+});
+
+canvas.addEventListener("touchmove",e=>{
+
+if(!drawing) return;
+
+const rect=canvas.getBoundingClientRect();
+
+const x=e.touches[0].clientX-rect.left;
+const y=e.touches[0].clientY-rect.top;
+
+ctx.lineTo(x,y);
+ctx.strokeStyle="#ff3f87";
+ctx.lineWidth=3;
+ctx.stroke();
+
+});
+
+canvas.addEventListener("touchend",()=>{
+
+drawing=false;
+
+});
+
+</script>
+
+</body>
+</html>
